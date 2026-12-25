@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyt-i Baki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/divan-kapilari.css" />
+</head>
+<body>
+  <a href="#kubbe-mekani" class="atlama-baglantisi">Ana sahneye atla</a>
+
+  <!-- Çok Hafif Mat Yüzey Greni ve Çini/Girih SVG Tanımlamaları -->
+  <svg class="gizli-svg" aria-hidden="true">
+    <defs>
+      <filter id="kagit-greni">
+        <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+
+      <!-- Aydınlanmış çini kanalları için yumuşak katmanlı erimiş altın parıltısı -->
+      <filter id="altin-parilti" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="bulanik1" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="bulanik2" />
+        <feMerge>
+          <feMergeNode in="bulanik2" />
+          <feMergeNode in="bulanik1" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <!-- Zemin vitray ışık lekesi için yumuşak odak filtresi -->
+      <filter id="zemin-leke-yumusat" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="16" />
+      </filter>
+
+      <!-- Tekrarlayan 8 köşeli Selçuklu yıldızı ve geometrik girih kafes deseni -->
+      <pattern id="girih-kafes-deseni" width="44" height="44" patternUnits="userSpaceOnUse">
+        <polygon
+          points="22,5 25.6,13.6 34,10 30.4,18.4 39,22 30.4,25.6 34,34 25.6,30.4 22,39 18.4,30.4 10,34 13.6,25.6 5,22 13.6,18.4 10,10 18.4,13.6"
+          stroke="currentColor"
+          stroke-width="0.9"
+          fill="none"
+        />
+        <circle cx="22" cy="22" r="3.2" stroke="currentColor" stroke-width="0.75" fill="none" />
+        <path
+          d="M0,13 L13,0 M31,0 L44,13 M44,31 L31,44 M13,44 L0,31 M0,22 H5 M39,22 H44 M22,0 V5 M22,39 V44"
+          stroke="currentColor"
+          stroke-width="0.75"
+          fill="none"
+        />
+      </pattern>
+
+      <!-- Küçük 8 köşeli yıldız madalyonu -->
+      <symbol id="yildiz-madalyon" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="0.9" fill="none" />
+        <circle cx="18" cy="18" r="12.5" stroke="currentColor" stroke-width="0.65" stroke-opacity="0.65" fill="none" />
+        <polygon
+          points="18,6.5 20.5,12.5 26.2,10 23.6,15.6 29.5,18 23.6,20.4 26.2,26 20.5,23.5 18,29.5 15.5,23.5 9.8,26 12.4,20.4 6.5,18 12.4,15.6 9.8,10 15.5,12.5"
+          stroke="currentColor"
+          stroke-width="0.95"
+          fill="none"
+        />
+        <circle cx="18" cy="18" r="2" stroke="currentColor" stroke-width="0.8" fill="none" />
+      </symbol>
+
+      <!-- Simetrik Rûmî / Arabesk S-kıvrımlı pencere üstü alınlık (spandrel/taç) yarısı -->
+      <g id="rumi-yari-dal">
+        <path
+          d="M117,33 C98,27 86,44 66,47 C46,50 26,39 27,25 C28,15 41,15 43,24 C45,31 37,36 32,33"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M104,40 C83,46 61,61 36,77 C24,84 14,88 10,85 C7,82 11,72 20,69 C27,67 32,72 29,77"
+          stroke="currentColor"
+          stroke-width="0.95"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M78,46 C68,54 53,58 43,53 C36,49 36,41 43,39 M62,61 C54,67 45,76 46,84"
+          stroke="currentColor"
+          stroke-width="0.8"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+
+      <!-- Pencere Üstü Alınlık Paneli (Üst kuşak frizi + Rûmî kıvrımlar + 8 köşeli yıldız madalyon) -->
+      <symbol id="pencere-alinlik-sembol" viewBox="0 0 270 96">
+        <!-- Üst kuşak friz şeridi -->
+        <rect x="1" y="1" width="268" height="10" stroke="currentColor" stroke-width="0.9" fill="none" />
+        <path
+          d="M9,6 H261 M27,1 L33,11 M63,1 L69,11 M99,1 L105,11 M135,1 V11 M171,1 L165,11 M207,1 L201,11 M243,1 L237,11"
+          stroke="currentColor"
+          stroke-width="0.75"
+          fill="none"
+        />
+        <!-- Alınlık dış çerçevesi ve alt kemer kavisi -->
+        <path
+          d="M1,95 V14 H269 V95 M6,95 V18 H264 V95"
+          stroke="currentColor"
+          stroke-width="0.9"
+          fill="none"
+        />
+        <path
+          d="M10,95 C38,67 84,48 135,44 C186,48 232,67 260,95"
+          stroke="currentColor"
+          stroke-width="1"
+          fill="none"
+        />
+        <!-- Sol ve simetrik sağ Rûmî S-kıvrımları -->
+        <use href="#rumi-yari-dal" />
+        <use href="#rumi-yari-dal" transform="translate(270, 0) scale(-1, 1)" />
+        <!-- Kemer tepe noktasının hemen üstündeki 8 köşeli yıldız madalyonu -->
+        <use href="#yildiz-madalyon" x="119" y="13" width="32" height="32" />
+      </symbol>
+
+      <!-- Pencereler arası dikey kafes paneli sağ/sol yarı maskeleri -->
+      <clipPath id="kafes-sol-kesit">
+        <rect x="0" y="0" width="55" height="440" />
+      </clipPath>
+      <clipPath id="kafes-sag-kesit">
+        <rect x="55" y="0" width="55" height="440" />
+      </clipPath>
+      <clipPath id="kafes-ic-kemer-kesit">
+        <path d="M12,426 V88 C12,56 31,34 55,22 C79,34 98,56 98,88 V426 Z" />
+      </clipPath>
+      <clipPath id="hayat-kemer-kesit" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0 C0.79,0.085 1,0.265 1,0.47 V1 H0 V0.47 C0,0.265 0.21,0.085 0.5,0 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+  <div class="kagit-doku" aria-hidden="true">
+    <svg width="100%" height="100%" aria-hidden="true">
+      <rect width="100%" height="100%" filter="url(#kagit-greni)" />
+    </svg>
+  </div>
+
+  <!-- 4. AŞAMA: Oturumda Bir Kez Oynayan, Tıklayınca Geçilen Kandil Açılışı (En Çok 3 sn) -->
+  <div
+    id="acilis-sahne"
+    class="acilis-sahne"
+    role="button"
+    tabindex="0"
+    aria-label="Açılış animasyonunu geç"
+    hidden
+  >
+    <div class="acilis-kandil-isik" id="acilis-kandil-isik" aria-hidden="true"></div>
+    <svg
+      id="acilis-kaburga-svg"
+      class="acilis-kaburga-svg"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <g id="acilis-kaburga-grubu"></g>
+    </svg>
+    <div class="acilis-kandil-simge" aria-hidden="true">
+      <svg class="kandil-svg" viewBox="0 0 64 96" fill="none">
+        <line x1="32" y1="0" x2="32" y2="28" stroke="#C9A227" stroke-width="1.2" stroke-opacity="0.72" />
+        <path
+          d="M32 28 C25 36 22 44 24 52 C26 58 38 58 40 52 C42 44 39 36 32 28 Z"
+          stroke="#F5D27A"
+          stroke-width="1.2"
+          fill="rgba(245, 210, 122, 0.14)"
+        />
+        <path
+          class="kandil-alev"
+          d="M32 34 C35 40 35 46 32 50 C29 46 29 40 32 34 Z"
+          fill="#FFF2BD"
+        />
+        <path
+          d="M22 54 H42 L38 66 H26 Z M28 66 V74 M36 66 V74 M25 74 H39"
+          stroke="#C9A227"
+          stroke-width="1.2"
+        />
+      </svg>
+    </div>
+    <span class="acilis-gec-notu">Geçmek için tıklayın</span>
+  </div>
+
+  <!-- Kısa Durum Duyurusu -->
+  <div id="durum-duyuru" class="durum-duyuru" role="status" aria-live="polite" hidden></div>
+
+  <!-- 1. ANA SAHNE: KUBBE (100dvh Esnek Tam Ekran İç Mekân) -->
+  <main id="kubbe-mekani" class="kubbe-mekani" tabindex="-1" aria-label="Kubbe iç mekânı">
+
+    <!-- Tepedeki Tek Göbek, Perspektifle Kalınlaşan Kaburgalar ve Az Sayıda Yıldız -->
+    <div class="kubbe-ust-tonoz" id="kubbe-ust-tonoz" aria-hidden="true">
+      <svg class="tonoz-svg" id="tonoz-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+        <defs>
+          <radialGradient id="kaburga-derinlik-grad" cx="50%" cy="4%" r="70%" fx="50%" fy="4%">
+            <stop offset="0%" stop-color="#E5C158" stop-opacity="0.62" />
+            <stop offset="48%" stop-color="#C9A227" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#C9A227" stop-opacity="0.06" />
+          </radialGradient>
+          <radialGradient id="kaburga-yanmis-grad" cx="50%" cy="4%" r="72%" fx="50%" fy="4%">
+            <stop offset="0%" stop-color="#FFF0B8" stop-opacity="0.96" />
+            <stop offset="55%" stop-color="#F5D27A" stop-opacity="0.78" />
+            <stop offset="100%" stop-color="#C9A227" stop-opacity="0.22" />
+          </radialGradient>
+          <mask id="tonoz-yazi-koruma" maskUnits="userSpaceOnUse">
+            <rect id="maske-tam-alan" x="0" y="0" width="1440" height="900" fill="#ffffff" />
+            <rect id="maske-baslik-koruma" x="0" y="0" width="0" height="0" rx="18" fill="#000000" />
+            <rect id="maske-menu-koruma" x="0" y="0" width="0" height="0" rx="12" fill="#000000" />
+            <rect id="maske-kusak-koruma" x="0" y="0" width="0" height="0" rx="22" fill="#000000" />
+          </mask>
+        </defs>
+        <g id="tepe-yildiz-tanecikleri" mask="url(#tonoz-yazi-koruma)"></g>
+        <g id="kaburga-cizgileri" mask="url(#tonoz-yazi-koruma)"></g>
+        <g id="tepe-yildiz-grubu"></g>
+      </svg>
+    </div>
+
+    <!-- Üst Menü: Beyt-i Baki | Kubbe · Hayatı · Edebî Kişiliği ve Eserleri · Divan Kapıları -->
+    <header class="kose-menu-sarmal">
+      <a href="#/kubbe" class="kose-kimlik" id="kose-kimlik">Beyt-i Baki</a>
+      <nav class="kose-menu" aria-label="Sergi bölümleri">
+        <a href="#/kubbe" class="kose-baglanti is-etkin" data-bolum="kubbe">Kubbe</a>
+        <span class="kose-ayirici" aria-hidden="true">·</span>
+        <a href="#/hayati" class="kose-baglanti" data-bolum="hayati">Hayatı</a>
+        <span class="kose-ayirici" aria-hidden="true">·</span>
+        <a href="#/eserler" class="kose-baglanti" data-bolum="eserler">Edebî Kişiliği ve Eserleri</a>
+        <span class="kose-ayirici" aria-hidden="true">·</span>
+        <a href="#/divan-kapilari" class="kose-baglanti" data-bolum="divan-kapilari">Divan Kapıları</a>
+      </nav>
+    </header>
+
+    <!-- Başlık Bloğu (İlk döndürmede küçülüp yukarı çekilir, yazı kuşağıyla çakışmaz) -->
+    <div class="acilis-katmani" id="acilis-katmani">
+      <div class="tepe-yildiz-bosluk" id="tepe-yildiz-bosluk" aria-hidden="true"></div>
+      <h1 class="acilis-baslik" id="acilis-baslik">Beyt-i Baki</h1>
+      <p class="acilis-altbaslik" id="acilis-altbaslik">16. yüzyılın büyük divan şairi</p>
+    </div>
+
+    <!-- Pencerelerin Üstünde Kubbeyi Dolanan Kavisli Yazı Kuşağı (Mobilde Düz İki Satır) -->
+    <div class="yazi-kusagi-alan" id="yazi-kusagi-alan" aria-live="polite">
+      <svg
+        class="yazi-kusagi-svg"
+        id="yazi-kusagi-svg"
+        viewBox="0 0 1200 88"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="Karşıdaki pencerenin beyti"
+      >
+        <defs>
+          <path id="yazi-kusagi-egri" d="M 42,74 Q 600,12 1158,74" />
+          <clipPath id="kusak-acilis-kesit">
+            <rect class="kusak-acilis-rect" id="kusak-acilis-rect" x="0" y="0" width="1200" height="88" />
+          </clipPath>
+        </defs>
+        <path class="kusak-ray kusak-ray--ust" d="M 28,50 Q 600,-12 1172,50" />
+        <path class="kusak-ray kusak-ray--alt" d="M 42,84 Q 600,24 1158,84" />
+        <g clip-path="url(#kusak-acilis-kesit)">
+          <text class="yazi-kusagi-metin" id="yazi-kusagi-metin">
+            <textPath
+              id="yazi-kusagi-textpath"
+              href="#yazi-kusagi-egri"
+              startOffset="50%"
+              text-anchor="middle"
+            ></textPath>
+          </text>
+        </g>
+      </svg>
+
+      <div class="yazi-kusagi-mobil" id="yazi-kusagi-mobil">
+        <p class="kusak-mobil-misra" id="kusak-mobil-m1"></p>
+        <p class="kusak-mobil-misra" id="kusak-mobil-m2"></p>
+      </div>
+    </div>
+
+    <!-- Orta Kubbe ve Kemerli Pencere Sahnesi (flex: 1; min-height: 0) -->
+    <div class="kubbe-orta-sahne" id="kubbe-orta-sahne">
+      <div class="kubbe-perspektif" id="kubbe-perspektif">
+        <div class="kubbe-rotor" id="kubbe-rotor">
+          <!-- 10 Sivri Kemerli Pencere + Rûmî Alınlık + 10 Dikey Girih Kafes Paneli -->
+          <div class="pencere-kasnagi" id="pencere-kasnagi"></div>
+
+          <!-- Altta Perspektif Kubbe Çemberleri, Yıldız Kakma ve Kalıcı Altın Işık Huzmeleri -->
+          <div class="kubbe-zemini" id="kubbe-zemini" aria-hidden="true">
+            <svg class="zemin-desen-svg" viewBox="0 0 1000 1000" fill="none">
+              <circle cx="500" cy="500" r="468" stroke="#C9A227" stroke-width="1" stroke-opacity="0.24" />
+              <circle cx="500" cy="500" r="352" stroke="#C9A227" stroke-width="1" stroke-opacity="0.18" />
+              <circle cx="500" cy="500" r="204" stroke="#C9A227" stroke-width="1" stroke-opacity="0.24" />
+              <polygon
+                points="500,352 534,424 605,395 576,466 648,500 576,534 605,605 534,576 500,648 466,576 395,605 424,534 352,500 424,466 395,395 466,424"
+                stroke="#C9A227"
+                stroke-width="1"
+                stroke-opacity="0.3"
+              />
+              <g id="zemin-isik-havuzu"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <!-- 4. AŞAMA: Işık Huzmesinde Az Sayıda Toz Zerresi (Tek Canvas) -->
+      <canvas id="toz-kanvas" class="toz-kanvas" aria-hidden="true"></canvas>
+    </div>
+
+      <!-- 3. AŞAMA: GERÇEK 3B TAVAN BAKIŞI (Kasnak Pencereleri + 10 Dilimli Kubbe Tonozu + Derin Göbek) -->
+      <section
+        id="tavan-sahne"
+        class="tavan-sahne"
+        aria-label="Kubbe tavanı — 3 boyutlu on dilimli tezhip kubbesi"
+        aria-hidden="true"
+      >
+        <div class="tavan-perspektif-evren" id="tavan-perspektif-evren">
+          <div class="tavan-kubbe-evren" id="tavan-kubbe-evren">
+            <div class="tavan-kubbe-doner" id="tavan-kubbe-doner">
+              <!-- Katman 1 (En Derin Arka Kabuk -130px): İçbükey Kubbe Zemini ve Pencere Yönlü Işık Huzmeleri -->
+              <div class="tavan-katman tavan-katman--kabuk" aria-hidden="true">
+                <svg
+                  id="tavan-kabuk-svg"
+                  class="tavan-svg"
+                  viewBox="0 0 720 720"
+                  fill="none"
+                >
+                  <defs>
+                    <radialGradient id="tavan-zemin-grad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#223D72" stop-opacity="1" />
+                      <stop offset="30%" stop-color="#172A50" stop-opacity="1" />
+                      <stop offset="64%" stop-color="#0F1C38" stop-opacity="1" />
+                      <stop offset="88%" stop-color="#091224" stop-opacity="1" />
+                      <stop offset="100%" stop-color="#040914" stop-opacity="1" />
+                    </radialGradient>
+                    <radialGradient id="tavan-derinlik-golge" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFF2BD" stop-opacity="0.16" />
+                      <stop offset="44%" stop-color="#14213D" stop-opacity="0" />
+                      <stop offset="82%" stop-color="#030710" stop-opacity="0.54" />
+                      <stop offset="100%" stop-color="#02040A" stop-opacity="0.9" />
+                    </radialGradient>
+                    <radialGradient id="tavan-tam-isik-halkasi" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFF5CC" stop-opacity="0.68" />
+                      <stop offset="45%" stop-color="#E7BE4A" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#C9A227" stop-opacity="0" />
+                    </radialGradient>
+                    <filter id="tavan-isik-yumusat" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="15" />
+                    </filter>
+                  </defs>
+
+                  <!-- İçbükey kubbe küre derinliği (en arkada, hiçbir katmanı örtmez) -->
+                  <circle cx="360" cy="360" r="356" fill="url(#tavan-zemin-grad)" />
+                  <circle cx="360" cy="360" r="356" fill="url(#tavan-derinlik-golge)" />
+                  <circle cx="360" cy="360" r="244" stroke="#C9A227" stroke-width="0.9" stroke-opacity="0.22" />
+                  <circle cx="360" cy="360" r="160" stroke="#C9A227" stroke-width="0.9" stroke-opacity="0.24" />
+
+                  <!-- Aydınlanan pencere tarafından içeri akan yönlü vitray + altın ışık huzmeleri -->
+                  <g id="tavan-isik-huzmeleri"></g>
+
+                  <!-- 10/10 tamamlandığında merkezden dışa yayılan altın ışık dalgaları -->
+                  <circle class="tavan-isik-dalgasi tavan-isik-dalgasi--1" cx="360" cy="360" r="340" fill="url(#tavan-tam-isik-halkasi)" />
+                  <circle class="tavan-isik-dalgasi tavan-isik-dalgasi--2" cx="360" cy="360" r="340" fill="url(#tavan-tam-isik-halkasi)" />
+                </svg>
+              </div>
+
+              <!-- Katman 2 (Derin Tepe Noktası -108px): Merkez 20 Köşeli Şemse Kubbe Göbeği -->
+              <div class="tavan-katman tavan-katman--gobek" aria-hidden="true">
+                <svg
+                  id="tavan-gobek-svg"
+                  class="tavan-svg"
+                  viewBox="0 0 720 720"
+                  fill="none"
+                >
+                  <defs>
+                    <radialGradient id="tavan-gobek-isik" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFF8DC" stop-opacity="0.95" />
+                      <stop offset="42%" stop-color="#F0C754" stop-opacity="0.48" />
+                      <stop offset="100%" stop-color="#C9A227" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="tavan-gobek-altin" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFFBE8" />
+                      <stop offset="52%" stop-color="#F4CF67" />
+                      <stop offset="100%" stop-color="#C4911E" />
+                    </radialGradient>
+                  </defs>
+                  <g id="tavan-merkez-gobek" class="tavan-merkez-gobek"></g>
+                </svg>
+              </div>
+
+              <!-- Katman 3 (Orta İçbükey Tonoz -70px): 10 Yapısal Kaburga ve 10 Dilimli Altın Tezhip -->
+              <div class="tavan-katman tavan-katman--tezhip">
+                <svg
+                  id="tavan-tezhip-svg"
+                  class="tavan-svg tavan-tezhip-svg"
+                  viewBox="0 0 720 720"
+                  role="img"
+                  aria-label="On dilimli Osmanlı tezhip kubbe tavanı"
+                >
+                  <defs>
+                    <radialGradient id="tezhip-altin-dolgu" cx="50%" cy="50%" r="50%" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFF6D1" />
+                      <stop offset="28%" stop-color="#F2CC63" />
+                      <stop offset="68%" stop-color="#CF9A24" />
+                      <stop offset="100%" stop-color="#8F6310" />
+                    </radialGradient>
+                    <radialGradient id="tezhip-ic-altin" cx="50%" cy="50%" r="34%" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFBE8" />
+                      <stop offset="50%" stop-color="#F6D572" />
+                      <stop offset="100%" stop-color="#C6931E" />
+                    </radialGradient>
+                  </defs>
+
+                  <g id="tavan-kaburgalar-grubu"></g>
+                  <g id="tavan-dilimler-grubu"></g>
+                </svg>
+              </div>
+
+              <!-- Katman 4 (İçi Boş Dış Korniş Halkası -18px): Mukarnas Çerçeve ve Kasnak Bileziği -->
+              <div class="tavan-katman tavan-katman--kornis" aria-hidden="true">
+                <svg
+                  id="tavan-kornis-svg"
+                  class="tavan-svg"
+                  viewBox="0 0 720 720"
+                  fill="none"
+                >
+                  <circle cx="360" cy="360" r="344" stroke="#0B152A" stroke-width="24" stroke-opacity="0.92" />
+                  <circle cx="360" cy="360" r="356" stroke="#C9A227" stroke-width="2.2" stroke-opacity="0.72" />
+                  <circle cx="360" cy="360" r="344" stroke="#F5D27A" stroke-width="1" stroke-opacity="0.42" stroke-dasharray="4 7" />
+                  <circle cx="360" cy="360" r="331" stroke="#C9A227" stroke-width="1.6" stroke-opacity="0.62" />
+                  <g id="tavan-mukarnas-grubu"></g>
+                </svg>
+              </div>
+
+              <!-- Katman 5 (Ön Çember +18px): Kasnağa Oturan 10 Eğik 3B Vitray Pencere -->
+              <div class="tavan-katman tavan-katman--kasnak" id="tavan-kasnak-pencereler"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tavan-bilgi-serit">
+          <p class="tavan-durum-satir" id="tavan-durum-satir">0 / 10 DİLİM AYDINLANDI</p>
+          <p class="tavan-ipucu-satir" id="tavan-ipucu-satir">
+            Kubbeyi çevirmek için sürükleyin · pencereye inmek için bir dilime tıklayın
+          </p>
+        </div>
+      </section>
+
+    <!-- Alt Kontrol Çubuğu: Sol Yukarı bak, Orta [←] [Pencereden içeri] [→] + 10 nokta, Sağ Liste görünümü -->
+    <footer class="kubbe-alt-bar" id="kubbe-alt-bar" aria-label="Kubbe gezinme denetimleri">
+      <div class="kubbe-sol-kontroller">
+        <button type="button" class="metin-dugme tavan-dugme" id="tavan-bak-dugme" aria-pressed="false" aria-controls="tavan-sahne">
+          ↑ Yukarı bak
+        </button>
+      </div>
+
+      <div class="kubbe-merkez-kontrol">
+        <div class="kubbe-tek-sira">
+          <button type="button" class="ok-dugme" id="onceki-pencere-dugme" aria-label="Önceki pencereye dön">
+            ←
+          </button>
+          <button type="button" class="eylem-dugme" id="pencere-gir-dugme">Pencereden içeri</button>
+          <button type="button" class="ok-dugme" id="sonraki-pencere-dugme" aria-label="Sonraki pencereye dön">
+            →
+          </button>
+        </div>
+        <div class="ilerleme-noktalari" id="ilerleme-noktalari" aria-label="10 pencere ilerleme noktaları"></div>
+        <span class="ekran-okuyucu" id="aktif-pencere-sayac">PENCERE 01 / 10</span>
+        <span class="ekran-okuyucu" id="aydinlanan-sayac">0 / 10 PENCERE AYDINLANDI</span>
+      </div>
+
+      <div class="kubbe-sag-kontroller">
+        <button type="button" class="metin-dugme sifirla-dugme" id="ilerleme-sifirla-dugme" hidden>
+          Sıfırla
+        </button>
+        <button type="button" class="metin-dugme" id="liste-gorunumu-dugme" aria-expanded="false" aria-controls="liste-gorunumu-panel">
+          Liste görünümü
+        </button>
+      </div>
+    </footer>
+
+    <!-- Liste Görünümü (Mobil alternatif ve prefers-reduced-motion düz görünümü) -->
+    <section id="liste-gorunumu-panel" class="liste-gorunumu-panel" aria-label="Pencereler liste görünümü" hidden>
+      <div class="liste-panel-ic">
+        <div class="liste-panel-ust">
+          <div>
+            <span class="etiket-kucuk">KUBBE KASNAĞI DİZİNİ</span>
+            <h2 class="katalog-baslik">On Pencere, On Beyit</h2>
+          </div>
+          <button type="button" class="iz-dugme" id="liste-kapat-dugme">3B Kubbeye Dön</button>
+        </div>
+        <div id="liste-satirlari" class="liste-satirlari"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. PENCEREDEN İÇERİ: BEYİT SAHNESİ (FLIP + Sivri Kemer clip-path Geçidi) -->
+  <section
+    id="beyit-sahnesi"
+    class="beyit-sahnesi"
+    aria-label="Beyit okuma odası"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="beyit-oda-ic" id="beyit-oda-ic">
+      <!-- Üst Gezinme ve 3 Durak İlerleme Çizgisi -->
+      <header class="beyit-ust-bar">
+        <button type="button" class="katalog-geri-dugme" id="kubbeye-don-dugme">
+          ← Kubbeye Dön
+        </button>
+
+        <nav class="durak-rayi" aria-label="Beyit inceleme durakları">
+          <button type="button" class="durak-dugme is-etkin" data-durak="1" id="durak-btn-1">
+            <span class="durak-no">I</span> OKU
+          </button>
+          <span class="durak-bag" aria-hidden="true"></span>
+          <button type="button" class="durak-dugme" data-durak="2" id="durak-btn-2">
+            <span class="durak-no">II</span> ÇÖZ
+          </button>
+          <span class="durak-bag" aria-hidden="true"></span>
+          <button type="button" class="durak-dugme" data-durak="3" id="durak-btn-3">
+            <span class="durak-no">III</span> GÖR
+          </button>
+        </nav>
+
+        <span class="etiket-kucuk katalog-etiket" id="beyit-pencere-etiket">PENCERE 01</span>
+      </header>
+
+      <!-- DURAK 1: OKU (Yalnız beyit, çok büyük, bol boşlukta) -->
+      <article class="durak-sahne is-gorunur" id="durak-1" aria-label="Birinci durak: Oku">
+        <div class="oku-bosluk-cerceve">
+          <svg class="tezhip-kose kose-sol-ust" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M1 27V1h26M7 17V7h10" stroke="currentColor" stroke-width="1"/>
+          </svg>
+          <svg class="tezhip-kose kose-sag-alt" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M27 1v26H1M21 11v10H11" stroke="currentColor" stroke-width="1"/>
+          </svg>
+
+          <span class="etiket-kucuk katalog-etiket">I. DURAK — DİVAN METNİ</span>
+          <div class="oku-beyit-blok" id="oku-beyit-blok"></div>
+        </div>
+
+        <div class="durak-alt-eylem">
+          <button type="button" class="eylem-dugme" id="oku-ileri-dugme">
+            Anlamı Çöz →
+          </button>
+        </div>
+      </article>
+
+      <!-- DURAK 2: ÇÖZ (Sürüklenen ince çizgi ile günümüz Türkçesine dönüşen çift katman) -->
+      <article class="durak-sahne" id="durak-2" aria-label="İkinci durak: Çöz" hidden>
+        <div class="coz-ust-aciklama">
+          <span class="etiket-kucuk katalog-etiket">II. DURAK — DİLİN DÖNÜŞÜMÜ</span>
+          <p class="coz-yonerge">Ortadaki ince çizgiyi sağa sürükledikçe beyit günümüz Türkçesine dönüşür; sola sürerek özgün mısralara dönebilirsiniz.</p>
+        </div>
+
+        <div class="coz-perde-kutu" id="coz-perde-kutu" style="--coz-yuzde: 50%;">
+          <!-- Sol Katman: Günümüz Türkçesi (0 -> --coz-yuzde) -->
+          <div class="coz-katman coz-katman--gunumuz" id="coz-katman-gunumuz">
+            <span class="katman-kose-etiket">GÜNÜMÜZ TÜRKÇESİ</span>
+            <div class="coz-metin-ic" id="coz-anlam-metin"></div>
+          </div>
+
+          <!-- Sağ Katman: Özgün Beyit (--coz-yuzde -> 100%) -->
+          <div class="coz-katman coz-katman--divan" id="coz-katman-divan">
+            <span class="katman-kose-etiket">16. YÜZYIL DİVAN TÜRKÇESİ</span>
+            <div class="coz-metin-ic" id="coz-divan-metin"></div>
+          </div>
+
+          <!-- Kutu İçi Dikey Ayırıcı Çizgi ve Sınır Korumalı Tutamaç -->
+          <div class="coz-ayirici-cizgi" id="coz-ayirici-cizgi" aria-hidden="true"></div>
+          <div class="coz-tutamac" id="coz-tutamac" aria-hidden="true">
+            <span>↔</span>
+          </div>
+        </div>
+
+        <!-- Klavye ve Düğme Karşılıkları -->
+        <div class="coz-klavye-bar">
+          <button type="button" class="katalog-cizgi-dugme" id="coz-sifirla-dugme">Özgün Beyit</button>
+          <label class="ekran-okuyucu" for="coz-menzil">Dönüşüm çizgisi yüzdesi</label>
+          <input type="range" id="coz-menzil" class="coz-menzil" min="0" max="100" value="50" />
+          <button type="button" class="katalog-cizgi-dugme" id="coz-tamamla-dugme">Tamamını Çöz</button>
+        </div>
+
+        <div class="durak-alt-eylem">
+          <button type="button" class="eylem-dugme" id="coz-ileri-dugme">
+            Çizimi Gör →
+          </button>
+        </div>
+      </article>
+
+      <!-- DURAK 3: GÖR (Kandille aydınlanan büyük çizim + "Bugün ne demek?" + Pencerenin Yanması) -->
+      <article class="durak-sahne" id="durak-3" aria-label="Üçüncü durak: Gör" hidden>
+        <div class="gor-yerlesim">
+          <div class="gor-cizim-sutun">
+            <div
+              class="kandil-cerceve"
+              id="kandil-cerceve"
+              style="--kx: 50%; --ky: 48%; --kr: 130px;"
+            >
+              <!-- Aydınlık Tam Çizim Katmanı -->
+              <div class="gor-aydinlik-katman" id="gor-cizim-aydinlik"></div>
+
+              <!-- Loş Gece Perdesi (Kandil gezdirildikçe aydınlatır, ardından tamamı açılır) -->
+              <div class="gor-los-perde" id="gor-los-perde" aria-hidden="true"></div>
+
+              <!-- Kandil İnce Altın Işık Halkası -->
+              <div class="kandil-halka" id="kandil-halka" aria-hidden="true"></div>
+            </div>
+
+            <div class="kandil-alt-cubuk">
+              <span class="etiket-kucuk katalog-etiket" id="kandil-durum-etiket">
+                ÇİZİM LOŞ — PARMAĞINIZI VEYA İMLECİ KANDİL GİBİ GEZDİRİN
+              </span>
+              <button type="button" class="katalog-cizgi-dugme" id="kandil-tumu-dugme">
+                Tamamını Aydınlat
+              </button>
+            </div>
+          </div>
+
+          <div class="gor-yorum-sutun">
+            <span class="etiket-kucuk katalog-etiket">III. DURAK — YANKI</span>
+            <h2 class="bugun-baslik">Bugün ne demek?</h2>
+            <p class="bugun-metin" id="gor-bugun-metin"></p>
+
+            <div class="pencere-yanma-notu" id="pencere-yanma-notu" hidden>
+              <svg class="sekiz-yildiz-kucuk" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon
+                  points="12,2 14.8,6.2 19.8,4.2 17.8,9.2 22,12 17.8,14.8 19.8,19.8 14.8,17.8 12,22 9.2,17.8 4.2,19.8 6.2,14.8 2,12 6.2,9.2 4.2,4.2 9.2,6.2"
+                  stroke="currentColor"
+                  stroke-width="1"
+                />
+              </svg>
+              <span>Bu pencere aydınlandı; kubbe zeminine ışığı düştü.</span>
+            </div>
+
+            <div class="gor-sonraki-sarmal">
+              <button type="button" class="eylem-dugme" id="sonraki-pencere-gec-dugme">
+                Sonraki pencere →
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2.5. BÂKÎ'NİN HAYATI: Asimetrik Sergi Biyografi Sayfası -->
+  <section
+    id="hayat-sahne"
+    class="hayat-sahne"
+    aria-label="Bâkî'nin Hayatı"
+    hidden
+  ></section>
+
+  <!-- 2.6. EDEBÎ KİŞİLİĞİ VE ESERLERİ: Editoryal Metin ve 4 Etkileşimli Eser Kitabı -->
+  <section
+    id="eserler-sahne"
+    class="eserler-sahne"
+    aria-label="Bâkî'nin Edebî Kişiliği ve Eserleri"
+    hidden
+  ></section>
+
+  <!-- 3. BÂKÎ'NİN DİVAN KAPILARI: 4 Oyunculu Masa Oyunu Sayfası -->
+  <section
+    id="divan-kapilari-sahne"
+    class="dk-sahne"
+    aria-label="Bâkî'nin Divan Kapıları masa oyunu"
+    hidden
+  ></section>
+
+  <script src="js/data.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/divan-kapilari.js"></script>
+</body>
+</html>
