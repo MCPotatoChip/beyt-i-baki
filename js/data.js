@@ -45,7 +45,7 @@ window.SITE = {
         "Âvâzeyi bu âleme Dâvûd gibi sal",
         "Bâkî kalan bu kubbede bir hoş sadâ imiş."
       ],
-      anaDuygu: "[YER TUTUCU: 1. beytin ana duygusu]",
+      anaDuygu: "YANKI",
       anlam: "Sesini Davud Peygamber gibi bu aleme yay; meğer şu gök kubbede ebedî kalacak olan şey sadece hoş bir ses imiş.”",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 1. beytin mazmunu]",
@@ -60,7 +60,7 @@ window.SITE = {
         "Baş egmezüz edânîye dünyâ-yı dûn içün",
         "Allâhadur tevekkülümüz i‘timâdumuz."
       ],
-      anaDuygu: "[YER TUTUCU: 2. beytin ana duygusu]",
+      anaDuygu: "DAYANAK",
       anlam: "Şu değersiz dünya için aşağılık insanlara baş eğmeyiz; bizim tevekkülümüz de güvenimiz de sadece Allah’adır.",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 2. beytin mazmunu]",
@@ -75,7 +75,7 @@ window.SITE = {
         "Eşcâr-ı bâg hırka-i tecrîde girdiler",
         "Bâd-ı hazân çemende el aldı çenârdan."
       ],
-      anaDuygu: "[YER TUTUCU: 3. beytin ana duygusu]",
+      anaDuygu: "HAZAN",
       anlam: "Bahçedeki ağaçlar soyunmuş bir derviş gibi yapraklarını dökerek sade bir hâle büründüler. Sonbahar rüzgârı da çınarın yapraklarını elinden aldı.",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 3. beytin mazmunu]",
@@ -90,7 +90,7 @@ window.SITE = {
         "“Söylemez küsmiş bana cânâne söylen söylesün",
         "N’eyledüm ol yâr-ı ‘âlî-şâne söylen söylesün.”"
       ],
-      anaDuygu: "[YER TUTUCU: 4. beytin ana duygusu]",
+      anaDuygu: "KIRGINLIK",
       anlam: "“Sevgilim bana küsmüş, benimle konuşmuyor. Söyleyin, söylesin; ben o yüce, şanlı sevgiliye ne yaptım?”",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 4. beytin mazmunu]",
@@ -105,7 +105,7 @@ window.SITE = {
         "“Yazdı bahâr âyet-i hüsnün varak varak",
         "Gül mushafından okudu bülbül sebak sebak.”"
       ],
-      anaDuygu: "[YER TUTUCU: 5. beytin ana duygusu]",
+      anaDuygu: "UYANIŞ",
       anlam: "“Bahar, güzellik ayetlerini  yaprak yaprak yazdı; bülbül de gülün musafından ders ders okudu.”",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 5. beytin mazmunu]",
@@ -120,7 +120,7 @@ window.SITE = {
         "“Fermân-ı ‘aşka cân ile var inkıyâdumuz",
         "Hükm-i kazâya zerre kadar yok ‘inâdumuz.”"
       ],
-      anaDuygu: "[YER TUTUCU: 6. beytin ana duygusu]",
+      anaDuygu: "TESLİMİYET",
       anlam: "“Aşkın emrine canımızla boyun eğeriz; kaderin hükmüne karşı zerre kadar bile inadımız yoktur.”",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 6. beytin mazmunu]",
@@ -135,7 +135,7 @@ window.SITE = {
         "Bâkî nihâl-i ma‘rifetün mîve-i teri",
         "‘Ârif katında bir gazel-i âb-dârdur."
       ],
-      anaDuygu: "[YER TUTUCU: 7. beytin ana duygusu]",
+      anaDuygu: "BİLGELİK",
       anlam: "ölümsüz olan marifet ağacının taze meyvesi\nHakikati kavrayanın yanında su gibi akıcı bir gazeldir",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 7. beytin mazmunu]",
@@ -150,7 +150,7 @@ window.SITE = {
         "Minnet Hudâya devlet-i dünyâ fenâ bulur",
         "Bâkî kalur sahîfe-i ‘âlemde adumuz."
       ],
-      anaDuygu: "[YER TUTUCU: 8. beytin ana duygusu]",
+      anaDuygu: "İZ",
       anlam: "\"Allah’a şükürler olsun ki dünya saltanatı ve geçici nimetleri yok olup gider; ama bizim adımız alem sayfasında  sonsuza dek kalıcı olur.\"",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 8. beytin mazmunu]",
@@ -165,7 +165,7 @@ window.SITE = {
         "Gül gülse dâim ağlasa bülbül ‘aceb degül",
         "Zîrâ kimine ağla demişler âlemde kimine gül."
       ],
-      anaDuygu: "[YER TUTUCU: 9. beytin ana duygusu]",
+      anaDuygu: "KADER",
       anlam: "Gül her zaman gülse, bülbül de sürekli ağlayıp inlese bu şaşılacak şey değildir. bu dünyada kimine ağla demişler kimine gül",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 9. beytin mazmunu]",
@@ -180,7 +180,7 @@ window.SITE = {
         "Devlet-i dünyâ içün hergiz ne gam-gîn ol ne şâd",
         "Ber-karâr olmaz bilürsin hâl-i âlem ey gönül"
       ],
-      anaDuygu: "[YER TUTUCU: 10. beytin ana duygusu]",
+      anaDuygu: "GEÇİCİLİK",
       anlam: "Ey gönül! Dünya saltanatı ve zenginliği için asla ne üzül ne de sevin; bilirsin ki dünyanın hâli hiçbir zaman sürekli kalmaz",
       bugun: "[YER TUTUCU: Bugün ne demek?]",
       mazmun: "[YER TUTUCU: 10. beytin mazmunu]",

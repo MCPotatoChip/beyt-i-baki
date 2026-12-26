@@ -1467,7 +1467,7 @@
     }
 
     /* Hakemler için açılır anlam / mazmun / edebî sanat kontrol alanı (yalnız data.js verisi) */
-    var ipucuMetinler = ['Günümüz Türkçesiyle Anlamı:\n' + (beyit.anlam || '[YER TUTUCU]')];
+    var ipucuMetinler = ['Günümüz Türkçesi:\n' + (beyit.anlam || '[YER TUTUCU]')];
     if (kare.gorev === 'mazmun') {
       ipucuMetinler.push('\nMazmun Notu: ' + (beyit.mazmun || '[YER TUTUCU]'));
     } else if (kare.gorev === 'edebi-sanat') {
@@ -1476,7 +1476,7 @@
 
     cocuklar.push(
       el('details', { className: 'dk-ipucu-detay' }, [
-        el('summary', { text: 'Hakemler İçin Anlam ve Bilgi Notunu Göster' }),
+        el('summary', { text: 'Hakemler İçin Günümüz Türkçesi ve Bilgi Notunu Göster' }),
         el('p', { className: 'dk-ipucu-icerik', text: ipucuMetinler.join('\n') })
       ])
     );

@@ -143,7 +143,7 @@
         el('div', { className: 'cizim-yer-tutucu' }, [
           icSvg,
           el('span', { className: 'cizim-no-damga', text: roma }),
-          el('span', { className: 'cizim-etiket-metin', text: '[YER TUTUCU: Çizim ' + ikiHane(no) + ']' })
+          el('span', { className: 'cizim-etiket-metin', text: '[YER TUTUCU: Görsel ' + ikiHane(no) + ']' })
         ])
       );
     }
@@ -155,7 +155,7 @@
 
     var img = el('img', {
       className: 'cizim-gercek-img',
-      alt: beyit && typeof beyit.alt === 'string' && beyit.alt.trim() ? beyit.alt.trim() : 'Çizim ' + ikiHane(no)
+      alt: beyit && typeof beyit.alt === 'string' && beyit.alt.trim() ? beyit.alt.trim() : 'Görsel ' + ikiHane(no)
     });
 
     img.addEventListener('error', function () {
@@ -325,14 +325,14 @@
     var ipucuEl = document.getElementById('tavan-ipucu-satir');
     if (!ipucuEl) return;
     if (!pencereNo) {
-      ipucuEl.textContent = 'Kubbeyi çevirmek için sürükleyin · pencereye inmek için bir dilime tıklayın';
+      ipucuEl.textContent = 'Kubbeyi çevirmek için sürükleyin · kapıya inmek için bir dilime tıklayın';
       return;
     }
     var romen = ROMA_RAKAMLARI[pencereNo - 1] || String(pencereNo);
     var yanmis = window.FX.Ilerleme.yanmisMi(pencereNo);
     ipucuEl.textContent =
       romen +
-      ' · PENCERE ' +
+      ' · KAPI ' +
       ikiHane(pencereNo) +
       (yanmis ? ' — Aydınlandı (gitmek için tıklayın)' : ' — Sönük (gitmek için tıklayın)');
   }
@@ -475,7 +475,7 @@
             transform: 'rotate(' + aciDeg + ' 360 360)',
             role: 'button',
             tabindex: '0',
-            'aria-label': 'Pencere ' + ikiHane(pencereNo) + ' kubbe dilimi'
+            'aria-label': 'Kapı ' + ikiHane(pencereNo) + ' kubbe dilimi'
           },
           [
             svgEl('path', { d: disYaprakYolu, class: 'tezhip-dis-yaprak' }),
@@ -559,7 +559,7 @@
               type: 'button',
               className: 'tavan-kasnak-pencere' + (yanmis ? ' is-yanmis' : ''),
               'data-kasnak-id': String(pencereNo),
-              'aria-label': 'Kasnak penceresi ' + ikiHane(pencereNo),
+              'aria-label': 'Kasnak kapısı ' + ikiHane(pencereNo),
               style: '--kasnak-aci: ' + aciDeg + 'deg; --kasnak-isik-rgb: ' + pPalet.isikRgb + ';'
             },
             [kasnakSvg]
@@ -634,7 +634,7 @@
     var btn = document.getElementById('tavan-bak-dugme');
     if (btn) {
       btn.setAttribute('aria-pressed', String(Boolean(acik)));
-      btn.textContent = acik ? '↓ Pencerelere dön' : '↑ Yukarı bak';
+      btn.textContent = acik ? '↓ Kapılara dön' : '↑ Yukarı bak';
     }
     if (tozSistemi) tozSistemi.durumuGuncelle();
   }
@@ -735,7 +735,7 @@
         'div',
         {
           className: 'pencere-kemer-govde',
-          'aria-label': 'Pencere ' + ikiHane(no) + ' — ' + duygu
+          'aria-label': 'Kapı ' + ikiHane(no) + ' — ' + duygu
         },
         [
           vitrayCamKatmaniUret(),
@@ -743,7 +743,7 @@
           kemerCerceveSvg,
           el('span', {
             className: 'pencere-ust-no',
-            text: ROMA_RAKAMLARI[i] + ' · PENCERE ' + ikiHane(no)
+            text: ROMA_RAKAMLARI[i] + ' · KAPI ' + ikiHane(no)
           }),
           cizimYuva
         ]
@@ -784,7 +784,7 @@
               'ilerleme-nokta' +
               (hedefIndeks === 0 ? ' is-etkin' : '') +
               (window.FX.Ilerleme.yanmisMi(pencereNo) ? ' is-yanmis' : ''),
-            'aria-label': 'Pencere ' + ikiHane(pencereNo),
+            'aria-label': 'Kapı ' + ikiHane(pencereNo),
             onClick: function () {
               if (kubbeMotoru) {
                 kubbeMotoru.pencereyeGit(hedefIndeks, false);
@@ -832,7 +832,7 @@
       /* Liste Görünümü Satırı */
       var listeDurumEl = el('span', {
         className: 'liste-satir-durum',
-        text: window.FX.Ilerleme.yanmisMi(no) ? 'Pencere aydınlandı' : 'İncelemeye açık'
+        text: window.FX.Ilerleme.yanmisMi(no) ? 'Kapı aydınlandı' : 'İncelemeye açık'
       });
 
       if (listeSatirlari) {
@@ -840,7 +840,7 @@
           var satirDugme = el('button', {
             type: 'button',
             className: 'eylem-dugme liste-satir-eylem',
-            text: 'Pencereden içeri',
+            text: 'Kapıdan içeri',
             onClick: function () {
               pencereSeciminiIsle(pencereNo);
             }
@@ -882,7 +882,7 @@
     var tavanDurum = document.getElementById('tavan-durum-satir');
 
     if (sayacEl) {
-      sayacEl.textContent = yananSayi + ' / 10 PENCERE AYDINLANDI';
+      sayacEl.textContent = yananSayi + ' / 10 KAPI AYDINLANDI';
     }
     if (tavanDurum) {
       tavanDurum.textContent = yananSayi + ' / 10 DİLİM AYDINLANDI';
@@ -899,7 +899,7 @@
         k.noktaEl.classList.toggle('is-yanmis', yanmis);
       }
       if (k.listeDurumEl) {
-        k.listeDurumEl.textContent = yanmis ? 'Pencere aydınlandı' : 'İncelemeye açık';
+        k.listeDurumEl.textContent = yanmis ? 'Kapı aydınlandı' : 'İncelemeye açık';
       }
     });
 
@@ -976,10 +976,10 @@
     var girDugme = document.getElementById('pencere-gir-dugme');
 
     if (sayac) {
-      sayac.textContent = 'PENCERE ' + ikiHane(no) + ' / 10';
+      sayac.textContent = 'KAPI ' + ikiHane(no) + ' / 10';
     }
     if (girDugme) {
-      girDugme.textContent = 'Pencereden içeri';
+      girDugme.textContent = 'Kapıdan içeri';
     }
 
     yaziKusaginiGuncelle(indeks);
@@ -1058,7 +1058,7 @@
     var yanmaNotu = document.getElementById('pencere-yanma-notu');
 
     if (kandilCerceve) kandilCerceve.classList.add('is-tam-acik');
-    if (durumEtiket) durumEtiket.textContent = 'ÇİZİM TAMAMEN AYDINLANDI';
+    if (durumEtiket) durumEtiket.textContent = 'GÖRSEL TAMAMEN AYDINLANDI';
     if (tumuDugme) tumuDugme.hidden = true;
     if (yanmaNotu) yanmaNotu.hidden = false;
 
@@ -1082,7 +1082,7 @@
     };
 
     var etiket = document.getElementById('beyit-pencere-etiket');
-    if (etiket) etiket.textContent = 'PENCERE ' + ikiHane(pencereNo) + ' / 10';
+    if (etiket) etiket.textContent = 'KAPI ' + ikiHane(pencereNo) + ' / 10';
 
     var misralar =
       Array.isArray(beyit.misralar) && beyit.misralar.length
@@ -1115,7 +1115,7 @@
           text:
             typeof beyit.anlam === 'string' && beyit.anlam.length > 0
               ? beyit.anlam
-              : '[YER TUTUCU: Günümüz Türkçesiyle anlamı]'
+              : '[YER TUTUCU: Günümüz Türkçesi]'
         })
       );
     }
@@ -1149,7 +1149,7 @@
       kandilCerceve.style.setProperty('--ky', '48%');
     }
     if (durumEtiket) {
-      durumEtiket.textContent = 'ÇİZİM LOŞ — PARMAĞINIZI VEYA İMLECİ KANDİL GİBİ GEZDİRİN';
+      durumEtiket.textContent = 'GÖRSEL LOŞ — PARMAĞINIZI VEYA İMLECİ KANDİL GİBİ GEZDİRİN';
     }
     if (tumuDugme) tumuDugme.hidden = false;
     if (bugunMetin) {
