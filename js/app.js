@@ -885,7 +885,7 @@
       sayacEl.textContent = yananSayi + ' / 10 KAPI AYDINLANDI';
     }
     if (tavanDurum) {
-      tavanDurum.textContent = yananSayi + ' / 10 DİLİM AYDINLANDI';
+      tavanDurum.textContent = yananSayi + ' / 10 KAPI AYDINLANDI';
     }
     if (sifirlaEl) {
       sifirlaEl.hidden = yananSayi === 0;
